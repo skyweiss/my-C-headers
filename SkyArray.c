@@ -130,14 +130,7 @@ void* skyarray_push(SkyArray* array, const void* element, size_t size) {
 }
 
 void skyarray_pop(SkyArray* array) {
-	if (!array->start) {
-		return;
-	}
-
-	if (!array->last) {
-		Header header;
-		memcpy(&header, array->start, sizeof(Header));
-		memset(array->start, 0, header.length);
+	if (!array->start || !array->last) {
 		return;
 	}
 
